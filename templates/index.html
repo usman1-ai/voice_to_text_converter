@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice→Text Web App — Prototype</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="card">
+    <h1>Voice → Text</h1>
+    <p class="muted">Record from your browser and transcribe using Google Speech or Whisper (server-side).</p>
+
+    <div class="controls">
+      <label for="engine">Engine:</label>
+      <select id="engine">
+        <option value="google">Google (online)</option>
+        <option value="whisper">Whisper (server-side, optional)</option>
+      </select>
+
+      <label for="duration">Recording duration (sec):</label>
+      <input id="duration" type="number" value="5" min="1" max="30" />
+    </div>
+
+    <div class="buttons">
+      <button id="recordBtn">🎙 Start Recording</button>
+      <button id="stopBtn" disabled>⏹ Stop</button>
+    </div>
+
+    <p id="status" class="status">Ready</p>
+
+    <h3>Transcribed Text</h3>
+    <textarea id="transcript" rows="8" readonly></textarea>
+
+    <h3>Saved Files</h3>
+    <ul id="files"></ul>
+
+    <div class="footer">Prototype built for demo — present confidently!</div>
+  </div>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
